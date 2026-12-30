@@ -2,7 +2,7 @@
 
 A Cisco Packet Tracer networking project for a small university campus. Students can read notices over Ethernet or Wi-Fi, but cannot reach the administration network. A faculty PC can reach the same admin PC, which makes a useful control test during a demonstration.
 
-[Project guide](Campus-Network-Guide.pdf) · [Two-page report](Campus-Two-Page-Report.pdf)
+**[University-Campus.pkt](University-Campus.pkt)** | [Project guide](Campus-Network-Guide.pdf) · [Two-page report](Campus-Two-Page-Report.pdf)
 
 ![Campus network showing the router, two switches and five VLANs](Topology.png)
 
@@ -22,7 +22,24 @@ A Cisco Packet Tracer networking project for a small university campus. Students
 | 40 | Library | 10.10.40.0/24 | 10.10.40.1 | ACL 120 blocks administration and faculty |
 | 50 | DNS and HTTP | 10.10.50.0/24 | 10.10.50.1 | Fixed server address |
 
-## Build the lab
+## Run the saved simulation
+
+Download [University-Campus.pkt](University-Campus.pkt) and open it in Cisco Packet Tracer 9.0.1. Wait for the switch links to turn green or click Fast Forward Time. Select **Student > Desktop > Web Browser**, enter `http://portal.campus.test` and click **Go**. This hostname only works inside the simulated campus.
+
+### Live results
+
+| Test | Result |
+| --- | --- |
+| DHCP on R-CAMPUS | Five automatic leases across four client subnets |
+| Portal by name from Student and WiFi-Student | Both displayed the custom notice board |
+| All five clients to the server | ICMP replies received |
+| Faculty to Admin | First packet failed, retry succeeded |
+| Student and WiFi-Student to Admin | Blocked, two deny matches on ACL 110 |
+| Library to Admin and Faculty | Blocked, one match for each deny rule on ACL 120 |
+
+To reproduce a packet test, click **Add Simple PDU** (closed envelope), then the source and destination devices. Compare the results at the bottom right. Check the router with `show access-lists` and `show ip dhcp binding`. Counters and leases may change when the file is reopened.
+
+## Rebuild the lab from scratch
 
 1. Place and cable the devices using page 2 of the [guide](Campus-Network-Guide.pdf).
 2. Paste [SW-CORE.txt](SW-CORE.txt), [SW-ACCESS.txt](SW-ACCESS.txt) and [R-CAMPUS.txt](R-CAMPUS.txt) into their respective device CLIs at the initial `>` prompt. Decline the router setup dialog if prompted.
